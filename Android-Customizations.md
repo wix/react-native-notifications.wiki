@@ -10,11 +10,11 @@ Here are a few example (taken from Google's developers guide):
 
 <img height=480 src="https://developer.android.com/images/ui/notifications/notification_drawer.png"/>
 
-Any of these examples (extended layouts, custom icons, buttons and more) can be easily applied by framework users. We'll use the first notification (titled _The Big Meeting_) as a reference to explain how -- assuming the content (title and message) were provided by the incoming notification data.
+Any of these examples (extended layouts, custom icons, buttons and more) can be easily applied by framework users. We'll use the first notification (titled _The Big Meeting_) as a reference to explain how (under the assumption that content - title and message, are provided by the incoming notification data).
 
 ### Step 1: Custom Push-Notification Class
 
-All of the notification handling business logic is done by the `PushNotification` class. The first step is to inherit your version of it:
+All of the notification handling business logic is done by the `PushNotification` class. The first step is to inherit your version of it, overriding it's `getNotificationBuilder()` method, which is a "hook" for definiting notification layout and behavior.
 
 ```java
 public class MyPushNotification extends PushNotification {
@@ -62,6 +62,8 @@ public class MyPushNotification extends PushNotification {
 ```
 
 ### Step 2: Push Notifications Class Registration
+
+Declare your application class to implement `INotificationsApplication`:
 
 ```java
 public class MainApplication
