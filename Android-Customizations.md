@@ -1,6 +1,6 @@
 The library's Android code has been [OO-designed](https://en.wikipedia.org/wiki/Object-oriented_design), making it flexible and customizable.
 
-## Customizing Notifications Layout on Android
+## Customizing Notifications Layout
 
 The [Android notifications SDK](https://developer.android.com/guide/topics/ui/notifiers/notifications.html) is feature-rich and allows far more than the plain title/message layout provided by the framework as a default:
 
@@ -61,6 +61,27 @@ public class MyPushNotification extends PushNotification {
 }
 ```
 
+## Step 2: Push Notifications Class Registration
+
+```java
+public class MainApplication
+	extends Application
+	implements ReactApplication,
+              INotificationsApplication // Label-interface telling the framework you have a custom notification class
+{
+	// ...
+	
+    /**
+     * Implementation of INotificationsApplication:
+     * Overridden to return our custom {@linkplain MyPushNotification} class instead of
+     * the default {@linkplain com.wix.reactnativenotifications.core.notification.PushNotification}.
+     */
+    @Override
+    public IPushNotification getPushNotification(Context context, Bundle bundle, AppLifecycleFacade defaultFacade) {
+        return new MyPushNotification(context, bundle, defaultFacade);
+    }
+}
+```
 
 ### Pro Tip: Create Your Own Version of PushNotificationProps
 
