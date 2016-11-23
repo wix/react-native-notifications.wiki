@@ -35,7 +35,7 @@ public class MyPushNotification extends PushNotification {
         // Enable 'extended' layout (extends on down-stroke gesture):
         final Notification.BigTextStyle extendedNotificationStyle =
                 new Notification.BigTextStyle()
-                    .bigText(mNotificationProps.getBody()); // "The Big Meeting"
+                    .bigText(mNotificationProps.getBody()); // "4:15 - 5:15 PM\nBig Conference Room"
         builder.setStyle(extendedNotificationStyle);
 
         // Set custom-action icon.
@@ -46,14 +46,14 @@ public class MyPushNotification extends PushNotification {
         Notification.Action openMapAction = new Notification.Action(
                 R.drawable.action_map,
                 resources.getString(R.string.action_map),
-                MyIntentUtils.getMapIntent(mNotificationProps.asBundle().getString('location')));
+                MyIntentUtils.getMapIntent(mNotificationProps.asBundle().getString("location")));
         builder.addAction(openMapAction);
 
         // Add 'email guests' action.
         Notification.Action emailGuestsAction = new Notification.Action(
                 R.drawable.action_email_guests,
                 resources.getString(R.string.action_email_guests),
-                MyIntentUtils.getComposeEmailIntent(mNotificationProps.asBundle().getStringArrayList('invited')));
+                MyIntentUtils.getComposeEmailIntent(mNotificationProps.asBundle().getStringArrayList("invited")));
         builder.addAction(emailGuestsAction);
 
         return builder;
@@ -61,7 +61,7 @@ public class MyPushNotification extends PushNotification {
 }
 ```
 
-## Step 2: Push Notifications Class Registration
+### Step 2: Push Notifications Class Registration
 
 ```java
 public class MainApplication
@@ -83,5 +83,46 @@ public class MainApplication
 }
 ```
 
-### Pro Tip: Create Your Own Version of PushNotificationProps
+#### Pro Tip! Create Your Own Custom PushNotificationProps
 
+You might have noticed that in order to retrieve the meeting's location and list of invited guests when building the notification we referred to `mNotificationProps.asBundle()`, consequently applying `Bundle` methods such as `getString()`. Getting the notification body-text, however, was easier to do - we simply used `mNotificationProps.getBody()`.
+
+It's recommended that you'd apply the `getBody()` convenience practice over data you expect the notifications sent by your server (for example, location). This can be done by overriding the `PushNotificationProps` class, as follows:
+
+```java
+public class MyPushNotificationProps extends PushNotificationProps {
+
+    public MyPushNotificationProps(Bundle bundle) {
+        super(bundle);
+    }
+
+    public String getLocation() {
+        return mBundle.getString("location");
+    }
+
+    public List<String> getInvitedGuests() {
+    	List<String> guests = mBundle.getStringArrayList("invited");
+    	return guests == null ? Collections.emptyList() : guests;
+    }
+
+    @Override
+    protected MyPushNotificationProps copy() {
+        return new MyPushNotificationProps((Bundle) mBundle.clone());
+    }
+}
+
+```
+
+To register the creation of `MyPushNotificationProps` instead of the default `PushNotificationProps`, override `PushNotification.createProps()`:
+
+```java
+    @Override
+    protected PushNotificationProps createProps(Bundle bundle) {
+        return new MyPushNotificationProps(bundle);
+    }
+
+    /** A convenience: */
+    protected MyPushNotificationProps getProps() {
+        return (MyPushNotificationProps) mNotificationProps;
+    }
+```
