@@ -1,4 +1,4 @@
-The library's Android code has been [OO-designed](https://en.wikipedia.org/wiki/Object-oriented_design), making it flexible and customizable.
+The library's Android code has been [OO-designed](https://en.wikipedia.org/wiki/Object-oriented_design), making it flexible and customizable so-as to allow developers to tailor it into their specific project needs -- such as custom notification layouts.
 
 ## Customizing Notifications Layout
 
@@ -17,10 +17,15 @@ Any of these examples (extended layouts, custom icons, buttons and more) can be 
 All of the notification handling business logic is done by the `PushNotification` class. The first step is to inherit your version of it, overriding it's `getNotificationBuilder()` method, which is a "hook" for definiting notification layout and behavior.
 
 ```java
+/**
+ * Overrides the default PushNotification implementation to create a
+ * notification with a layout similar to the 'The Big Meeting' notification,
+ * showing in the screenshot above.
+ */
 public class MyPushNotification extends PushNotification {
 
-    public MyPushNotification(Context context, Bundle bundle, AppLifecycleFacade appLifecycleFacade) {
-        super(context, bundle, appLifecycleFacade);
+    public MyPushNotification(Context context, Bundle bundle, AppLifecycleFacade appLifecycleFacade, AppLaunchHelper appLaunchHelper, JsIOHelper jsIoHelper) {
+        super(context, bundle, appLifecycleFacade, appLaunchHelper, jsIoHelper);
     }
 
     @Override
@@ -79,8 +84,8 @@ public class MainApplication
      * the default {@linkplain com.wix.reactnativenotifications.core.notification.PushNotification}.
      */
     @Override
-    public IPushNotification getPushNotification(Context context, Bundle bundle, AppLifecycleFacade defaultFacade) {
-        return new MyPushNotification(context, bundle, defaultFacade);
+    public IPushNotification getPushNotification(Context context, Bundle bundle, AppLifecycleFacade defaultFacade, AppLaunchHelper defaultAppLaunchHelper) {
+        return new MyPushNotification(context, bundle, defaultFacade, defaultAppLaunchHelper, new JsIOHelper());
     }
 }
 ```
