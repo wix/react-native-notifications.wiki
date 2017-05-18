@@ -1,5 +1,3 @@
-# Integrating React-Native-Navigation
-
 This notifications library has been written, first and foremost, to provide a flexible & customizable cross-platform solution for any React-Native project.
 
 As such, it is optimized to work well under the assumptions that React-Native makes. Our homebrewed [react-native-navigation (RNN)](https://github.com/wix/react-native-navigation) project, however, breaks some of these assumptions. Hence, in order to get our notifications solution to play nice with project using RNN, a few minor adjustments have to be made.
