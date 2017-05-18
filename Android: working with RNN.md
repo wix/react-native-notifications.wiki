@@ -1,5 +1,4 @@
-
-# Integrating React-Native-Navigation (WIP)
+# Integrating React-Native-Navigation
 
 This notifications library has been written, first and foremost, to provide a flexible & customizable cross-platform solution for any React-Native project.
 
