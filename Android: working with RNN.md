@@ -16,7 +16,7 @@ Summary:
 
 ```java
 
-public class MyApplication extends NavigationApplication implements INotificationsApplication {
+public class MainApplication extends NavigationApplication implements INotificationsApplication {
 
     private NotificationsLifecycleFacade notificationsLifecycleFacade;
 
