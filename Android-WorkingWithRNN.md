@@ -1,0 +1,45 @@
+
+# Integrating React-Native-Navigation (WIP)
+
+This notifications library has been written, first and foremost, to provide a flexible & customizable cross-platform solution for any React-Native project.
+
+As such, it is optimized to work well under the assumptions that React-Native makes. Our homebrewed [react-native-navigation (RNN)](https://github.com/wix/react-native-navigation) project, however, breaks some of these assumptions. Hence, in order to get our notifications solution to play nice with project using RNN, a few minor adjustments have to be made.
+
+## Replace the deafult AppLifecycleFacade implementation
+
+Integrate a custom implementation of the default [AppLifecycleFacade](https://github.com/wix/react-native-notifications/blob/master/android/src/main/java/com/wix/reactnativenotifications/core/AppLifecycleFacade.java) by copy&pasting [this Gist on Github](https://gist.github.com/d4vidi/8dfa9e3c3bfe5412f5832f88845af5a6) to your project.
+
+Then, make it go-live, by:
+
+1. If you haven't already done so, get your Android `NavigationApplication` class to implement the [`INotificationsApplication`](https://github.com/wix/react-native-notifications/blob/master/android/src/main/java/com/wix/reactnativenotifications/core/notification/INotificationsApplication.java) interface.
+2. In your implementation of `INotificationsApplication.getPushNotification()` (you're actually overridding the default `PushNotification` instantiation), be sure to pass in an object of the custom facade.
+3. Attach the custom facade implementation to react-native-navigation on app-init.
+
+```java
+
+public class MyApplication extends NavigationApplication implements INotificationsApplication {
+
+    private NotificationsLifecycleFacade notificationsLifecycleFacade;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        //...
+        
+        notificationsLifecycleFacade = new NotificationsLifecycleFacade();
+        setActivityCallbacks(notificationsLifecycleFacade);
+    }
+
+    @Override
+    public IPushNotification getPushNotification(Context context, Bundle bundle, AppLifecycleFacade defaultFacade, AppLaunchHelper defaultAppLaunchHelper) {
+        return new PushNotification(
+        	context,
+        	bundle,
+        	notificationsLifecycleFacade, // Instead of defaultFacade!!!
+        	defaultAppLaunchHelper,
+        	new JsIOHelper()
+		);
+    }
+
+}
+```
