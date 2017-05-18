@@ -15,6 +15,8 @@ Then, make it go-live, by:
 2. In your implementation of `INotificationsApplication.getPushNotification()` (you're actually overridding the default `PushNotification` instantiation), be sure to pass in an object of the custom facade.
 3. Attach the custom facade implementation to react-native-navigation on app-init.
 
+Summary:
+
 ```java
 
 public class MyApplication extends NavigationApplication implements INotificationsApplication {
@@ -26,7 +28,9 @@ public class MyApplication extends NavigationApplication implements INotificatio
         super.onCreate();
         //...
         
+        // Create an object of the custom facade impl
         notificationsLifecycleFacade = new NotificationsLifecycleFacade();
+        // Attach it to react-native-navigation
         setActivityCallbacks(notificationsLifecycleFacade);
     }
 
@@ -43,3 +47,8 @@ public class MyApplication extends NavigationApplication implements INotificatio
 
 }
 ```
+
+#### Why was this needed?
+
+Raw React-Native projects assume a single activity. `react-native-navigation` inherently allows for multiple activities, thus making the activities lifecycle process an issue of importance. It consequently provides a lifecycle management API of its own your project needs to integrate to.
+
