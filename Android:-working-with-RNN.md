@@ -9,13 +9,24 @@ Integrate a custom implementation of the default [AppLifecycleFacade](https://gi
 Then, make it go-live, by:
 
 1. If you haven't already done so, get your Android `NavigationApplication` class to implement the [`INotificationsApplication`](https://github.com/wix/react-native-notifications/blob/master/android/src/main/java/com/wix/reactnativenotifications/core/notification/INotificationsApplication.java) interface.
-2. In your implementation of `INotificationsApplication.getPushNotification()` (you're actually overridding the default `PushNotification` instantiation), be sure to pass in an object of the custom facade.
-3. Attach the custom facade implementation to react-native-navigation on app-init.
+2. If you haven't already done so, create a class that inherits the library's `PushNotification` class (see below), that in the very least overrides the constructor.
+3. In your implementation of `INotificationsApplication.getPushNotification()` (you're actually overridding the default `PushNotification` instantiation), be sure to pass in an object of the custom facade.
+4. Attach the custom facade implementation to react-native-navigation on app-init.
 
 Summary:
 
 ```java
+// CustomPushNotification.java
+public class CustomPushNotification extends PushNotification {
 
+    public CustomPushNotification(Context context, Bundle bundle, AppLifecycleFacade appLifecycleFacade, AppLaunchHelper appLaunchHelper, JsIOHelper jsIoHelper) {
+        super(context, bundle, appLifecycleFacade, appLaunchHelper, jsIoHelper);
+    }
+}
+```
+
+```java
+// MainApplication.java
 public class MainApplication extends NavigationApplication implements INotificationsApplication {
 
     private NotificationsLifecycleFacade notificationsLifecycleFacade;
@@ -33,7 +44,7 @@ public class MainApplication extends NavigationApplication implements INotificat
 
     @Override
     public IPushNotification getPushNotification(Context context, Bundle bundle, AppLifecycleFacade defaultFacade, AppLaunchHelper defaultAppLaunchHelper) {
-        return new PushNotification(
+        return new CustomPushNotification(
         	context,
         	bundle,
         	notificationsLifecycleFacade, // Instead of defaultFacade!!!
