@@ -1,10 +1,10 @@
-This notifications library has been written, first and foremost, to provide a flexible & customizable cross-platform solution for any React-Native project.
+This notifications library has been written, first and foremost, to provide a flexible & customizable cross-platform notifications solution for any React-Native project.
 
-As such, it is optimized to work well under the assumptions that React-Native makes. Our homebrewed [react-native-navigation (RNN)](https://github.com/wix/react-native-navigation) project, however, breaks some of these assumptions. Hence, in order to get our notifications solution to play nice with project using RNN, a few minor adjustments have to be made.
+As such, it is optimized to work well under the assumptions that React-Native makes. In order to introduce innovative navigation solutions, however, our homebrewed [react-native-navigation (RNN)](https://github.com/wix/react-native-navigation) project breaks some of these assumptions. Hence, in order to get our notifications solution to play nice with project using RNN, a few minor adjustments have to be made.
 
-## Replace the deafult AppLifecycleFacade implementation
+## Replace the default AppLifecycleFacade implementation
 
-Integrate a custom implementation of the default [AppLifecycleFacade](https://github.com/wix/react-native-notifications/blob/master/android/src/main/java/com/wix/reactnativenotifications/core/AppLifecycleFacade.java) by copy&pasting [this Gist on Github](https://gist.github.com/d4vidi/8dfa9e3c3bfe5412f5832f88845af5a6) to your project.
+Integrate a custom implementation of the default [AppLifecycleFacade](https://github.com/wix/react-native-notifications/blob/master/android/src/main/java/com/wix/reactnativenotifications/core/AppLifecycleFacade.java) by copy&pasting [this Gist on Github](https://gist.github.com/d4vidi/8dfa9e3c3bfe5412f5832f88845af5a6) onto a file named `NotificationsLifecycleFacade.java` in your own project (be sure to fix the associated package name in the file's first line).
 
 Then, make it go-live, by:
 
